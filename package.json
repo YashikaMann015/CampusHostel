@@ -1,0 +1,9 @@
+﻿{
+  "name": "campushostel-deployment",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:render": "npm install --prefix api-gateway && npm install --prefix services/auth-service && npm install --prefix services/user-service && npm install --prefix services/hostel-service && npm install --prefix services/complaint-service && npm install --prefix services/assignment-service && npm install --prefix services/notification-service && npm install --prefix services/analytics-service",
+    "start": "node start-all.js"
+  }
+}
