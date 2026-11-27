@@ -6,7 +6,16 @@ const kafka = new Kafka({
 
     brokers: [process.env.KAFKA_BROKER],
 
-    // Retry configuration
+    ssl: process.env.KAFKA_SECURITY_PROTOCOL === "SASL_SSL",
+
+    sasl: process.env.KAFKA_USERNAME && process.env.KAFKA_PASSWORD
+        ? {
+            mechanism: "plain",
+            username: process.env.KAFKA_USERNAME,
+            password: process.env.KAFKA_PASSWORD
+        }
+        : undefined,
+
     retry: {
         initialRetryTime: 300,
         retries: 5,
@@ -22,7 +31,6 @@ const producer = kafka.producer({
 const consumer = kafka.consumer({
     groupId: process.env.KAFKA_GROUP_ID,
 
-    // Consumer retry configuration
     retry: {
         initialRetryTime: 300,
         retries: 5,

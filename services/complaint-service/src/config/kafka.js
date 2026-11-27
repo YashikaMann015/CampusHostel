@@ -1,8 +1,19 @@
+
 const { Kafka } = require("kafkajs");
 
 const kafka = new Kafka({
     clientId: "campushostel-complaint-service",
-    brokers: [process.env.KAFKA_BROKER || "localhost:9092"]
+    brokers: [process.env.KAFKA_BROKER || "localhost:9092"],
+
+    ssl: process.env.KAFKA_SECURITY_PROTOCOL === "SASL_SSL",
+
+    sasl: process.env.KAFKA_USERNAME && process.env.KAFKA_PASSWORD
+        ? {
+            mechanism: "plain",
+            username: process.env.KAFKA_USERNAME,
+            password: process.env.KAFKA_PASSWORD
+        }
+        : undefined
 });
 
 const producer = kafka.producer();
